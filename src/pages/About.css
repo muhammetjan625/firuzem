@@ -1,0 +1,62 @@
+/* src/pages/About.css */
+.about-container {
+  max-width: 1400px; /* Genişlik artırıldı */
+  margin: 0 auto;
+  padding: 120px 20px 60px;
+  width: 95%; /* Ekranın %95'ini kaplasın */
+}
+
+.about-card {
+  background: rgba(20, 10, 20, 0.8);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.about-header {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.about-header h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin: 0;
+}
+
+.location {
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.about-content p {
+  color: #e5e5e5;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  text-align: justify; /* Yazıyı iki yana yasla */
+}
+
+.about-footer {
+  margin-top: 30px;
+  display: flex;
+  gap: 10px;
+}
+
+.tag {
+  background: rgba(255,255,255,0.1);
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ccc;
+}

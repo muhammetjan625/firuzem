@@ -1,0 +1,105 @@
+/* src/pages/Login.css */
+
+.login-container {
+    position: fixed; /* Ekrana çivile, kaydırma yapmasın */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh; /* Tam ekran yüksekliği */
+    z-index: 9999; /* Her şeyin (Navbar dahil) üstünde olsun */
+    
+    display: flex;
+    justify-content: center; /* Yatayda ortala */
+    align-items: center; /* Dikeyde ortala */
+    
+    background: radial-gradient(circle at center, #1a0b10 0%, #000 100%);
+}
+
+.login-box {
+    width: 90%; /* Mobilde kenarlara yapışmasın */
+    max-width: 400px; /* PC'de çok genişlemesin */
+    padding: 40px;
+    text-align: center;
+    
+    background: rgba(20, 10, 15, 0.85); /* Arkası hafif görünsün */
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.login-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: white;
+    box-shadow: 0 0 20px rgba(219, 39, 119, 0.5);
+}
+
+.login-box h2 { font-size: 1.8rem; margin-bottom: 10px; color: white; }
+.login-box p { color: #aaa; margin-bottom: 30px; font-size: 0.9rem; }
+
+/* Input Alanları */
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    z-index: 10;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px 14px 14px 45px; /* İkon payı */
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    box-sizing: border-box; /* Taşmayı engeller */
+    transition: 0.3s;
+}
+
+.login-box input:focus {
+    border-color: var(--accent-color);
+    background: rgba(0,0,0,0.8);
+}
+
+.login-box input.error { border-color: #ef4444; }
+
+.login-box button {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent-color);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.login-box button:hover { background: #be185d; transform: translateY(-2px); }
+.error-msg { color: #f87171; margin-top: 15px; font-weight: 500; }
+.success-msg { color: #34d399; margin-top: 15px; font-weight: 500; }
+/* Küçük ekranlarda kutu biraz küçülsün */
+@media (max-width: 400px) {
+    .login-box {
+        padding: 30px 20px;
+    }
+}

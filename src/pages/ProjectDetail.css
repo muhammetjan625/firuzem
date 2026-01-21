@@ -1,0 +1,180 @@
+/* src/pages/ProjectDetail.css */
+
+/* Yükleme ekranları */
+.loading-screen, .error-screen {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 1.5rem;
+}
+
+/* Ana Kaplayıcı */
+.detail-container {
+  width: 100%;
+  /* Navbar payı bırakmıyoruz çünkü görsel en üste yapışacak */
+  padding-bottom: 60px;
+  position: relative;
+}
+
+/* Geri Dön Butonu (Sol üstte asılı durur) */
+.back-btn {
+  position: fixed;
+  top: 100px; /* Navbar'ın hemen altı */
+  left: 30px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  background: rgba(0,0,0,0.5);
+  padding: 10px 20px;
+  border-radius: 30px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: rgba(219, 39, 119, 0.8); /* Accent color */
+  color: white;
+  padding-left: 15px; /* Hafif kayma efekti */
+}
+
+/* HERO GÖRSEL ALANI */
+.hero-section {
+  width: 100%;
+  height: 60vh; /* Ekranın %60'ı yükseklikte */
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.placeholder-hero {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #1a0b10, #331520);
+}
+
+/* Görselin üzerindeki karartma (Alttaki yazı daha iyi okunsun diye) */
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);
+}
+
+/* İÇERİK SARMALAYICI (Görselin üzerine binen kısım) */
+.content-wrapper {
+  max-width: 1000px;
+  width: 95%;
+  margin: 0 auto;
+  position: relative;
+  top: -100px; /* Yukarı doğru çekerek görselin üzerine bindiriyoruz */
+  z-index: 10;
+}
+
+/* DETAY KARTI (Cam Efektli Ana Kutu) */
+.detail-card {
+  background: rgba(20, 10, 15, 0.75);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 50px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+/* Başlık ve Tarih */
+.detail-header {
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 20px;
+}
+
+.project-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 15px;
+  background: linear-gradient(to right, #fff, #f472b6);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.project-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/* Açıklama Metni */
+.project-description p {
+  color: #e0e0e0;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  white-space: pre-wrap; /* Satır başlarını korur */
+  margin-bottom: 40px;
+}
+
+/* BUTONLAR */
+.detail-actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.big-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  flex: 1; /* Butonlar eşit genişlikte yayılsın */
+  min-width: 200px; /* Çok küçülmesinler */
+}
+
+.big-action-btn.live {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+.big-action-btn.live:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.5);
+}
+
+.big-action-btn.code {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.big-action-btn.code:hover {
+  background: white;
+  color: black;
+  transform: translateY(-3px);
+}
+
+/* RESPONSIVE (MOBİL UYUMU) */
+@media (max-width: 768px) {
+  .project-title { font-size: 2.2rem; }
+  .hero-section { height: 40vh; } /* Mobilde görsel daha kısa olsun */
+  .content-wrapper { top: -50px; } /* Bindirme payı azalsın */
+  .detail-card { padding: 30px; }
+  .back-btn { top: 90px; left: 20px; padding: 8px 15px; font-size: 0.9rem; }
+  .detail-actions { flex-direction: column; } /* Butonlar alt alta geçsin */
+}

@@ -1,0 +1,244 @@
+/* src/pages/Home.css */
+
+/* 1. GENEL AYARLAR */
+.home-container {
+  max-width: 1400px;
+  width: 95%;
+  margin: 0 auto;
+  padding: 120px 0 80px;
+}
+
+/* 2. HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.main-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #f472b6, #db2777, #8b5cf6);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* 3. PROFİL KARTI */
+.profile-section {
+  background: rgba(20, 10, 15, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 24px;
+  margin-bottom: 80px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.profile-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.profile-text { flex: 1; }
+
+.profile-name { font-size: 2rem; font-weight: 700; color: white; margin-bottom: 5px; }
+
+.location-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #db2777;
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.short-bio { color: #ccc; font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; max-width: 800px; }
+
+.read-more-btn {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: 0.3s;
+  border-bottom: 1px solid var(--accent-color);
+  padding-bottom: 2px;
+}
+.read-more-btn:hover { color: var(--accent-color); gap: 10px; }
+
+.social-links {
+  display: flex;
+  gap: 15px;
+}
+.social-links a {
+  background: rgba(255,255,255,0.05);
+  width: 45px; height: 45px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  color: #aaa;
+  transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.social-links a:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-3px);
+  border-color: var(--accent-color);
+}
+
+/* 4. PROJE ALANI BAŞLIĞI */
+.section-heading {
+  font-size: 1.8rem;
+  color: white;
+  margin-bottom: 30px;
+  padding-left: 10px;
+  border-left: 4px solid var(--accent-color);
+}
+
+/* 5. PROJE GRID YAPISI (Stabil) */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Masaüstünde sabit 3 */
+  gap: 30px;
+}
+
+/* 6. PROJE KARTI TASARIMI */
+.project-card {
+  background: #121212;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s ease;
+  height: 100%; /* Hepsi eşit boyda olsun */
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(219, 39, 119, 0.5);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* Resim Alanı */
+.card-image {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .card-image img { transform: scale(1.1); }
+
+.placeholder-img { width: 100%; height: 100%; background: #222; }
+
+/* Overlay (Hover'da çıkan detay butonu) */
+.card-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.project-card:hover .card-overlay { opacity: 1; }
+
+.view-detail-btn {
+  background: white;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transform: translateY(20px);
+  transition: 0.3s;
+}
+
+.project-card:hover .view-detail-btn { transform: translateY(0); }
+
+/* İçerik Alanı */
+.card-content {
+  padding: 25px;
+  flex: 1; /* Kart boyunu doldurması için */
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 1.3rem;
+  color: white;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  color: #888;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  flex: 1; /* Butonları en alta itmek için */
+}
+
+/* Alt Aksiyon Butonları */
+.card-actions {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 15px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.action-btn.live {
+  background: rgba(37, 99, 235, 0.1);
+  color: #60a5fa;
+}
+.action-btn.live:hover { background: #2563eb; color: white; }
+
+.action-btn.code {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ccc;
+}
+.action-btn.code:hover { background: white; color: black; }
+
+/* 7. RESPONSIVE */
+@media (max-width: 1024px) {
+  .project-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .profile-content { flex-direction: column; }
+  .social-links { margin-top: 20px; }
+  .project-grid { grid-template-columns: 1fr; }
+  .main-title { font-size: 2.5rem; }
+}

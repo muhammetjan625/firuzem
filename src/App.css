@@ -1,0 +1,258 @@
+/* src/pages/Admin.css */
+
+/* 1. ANA KAPLAYICI (TAM ORTALAMA) */
+.admin-container {
+    max-width: 1200px; /* İçerik çok yayılmasın, derli toplu olsun */
+    width: 95%;        /* Mobilde kenarlara yapışmasın */
+    margin: 0 auto;    /* YATAYDA ORTALA */
+    padding-top: 130px; /* Navbar'ın altından başlasın */
+    padding-bottom: 60px;
+    min-height: 100vh;
+}
+
+/* 2. BAŞLIK VE ÇIKIŞ BUTONU ALANI */
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+.admin-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #fff, var(--accent-color));
+    -webkit-background-clip: text;
+    color: transparent;
+    margin: 0;
+}
+
+.logout-btn {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logout-btn:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* 3. SEKMELER (ORTALANMIŞ) */
+.admin-tabs {
+    display: flex;
+    justify-content: center; /* Sekmeleri ortala */
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #aaa;
+    padding: 12px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+    box-shadow: 0 5px 15px rgba(219, 39, 119, 0.4);
+}
+
+/* 4. İÇERİK KUTUSU (GLASS EFEKTİ) */
+.admin-content {
+    background: rgba(20, 10, 15, 0.6); /* Hafif şeffaf koyu zemin */
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    min-height: 500px;
+}
+
+/* 5. GRID YAPISI (SOLDA FORM, SAĞDA LİSTE) */
+.tab-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr; /* Sol taraf sabit, sağ taraf kalanı doldurur */
+    gap: 40px;
+    align-items: start;
+}
+
+/* Mobilde Alt Alta Geçsin */
+@media (max-width: 900px) {
+    .tab-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 6. FORM ALANLARI */
+.form-section h3 {
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    color: white;
+    text-align: center; /* Başlığı ortala */
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+.styled-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.input-field:focus {
+    border-color: var(--accent-color);
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 2px rgba(219, 39, 119, 0.2);
+}
+
+textarea.input-field {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.submit-btn.primary { background: #2563eb; }
+.submit-btn.primary:hover { background: #1d4ed8; }
+
+.submit-btn.accent { background: var(--accent-color); }
+.submit-btn.accent:hover { filter: brightness(1.1); }
+
+/* 7. LİSTE ALANI (SAĞ TARAF) */
+.list-section {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.list-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.list-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255,255,255,0.1);
+}
+
+.list-item span {
+    font-weight: 500;
+    color: #e0e0e0;
+}
+
+.icon-btn.delete {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: none;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.icon-btn.delete:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* 8. GELEN KUTUSU */
+.inbox-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.message-card {
+    background: rgba(30, 30, 30, 0.6);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-left: 4px solid var(--accent-color);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.msg-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.msg-sender { font-weight: bold; color: white; }
+.msg-email { color: #888; }
+.msg-body { color: #ccc; font-size: 0.95rem; margin-bottom: 15px; line-height: 1.5; }
+.msg-footer { display: flex; justify-content: space-between; align-items: center; color: #555; font-size: 0.8rem; }
+
+/* 9. DURUM MESAJI */
+.status-message {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    color: #34d399;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}

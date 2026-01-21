@@ -1,0 +1,310 @@
+/* src/pages/Admin.css */
+
+/* 1. GENEL KAPLAYICI VE BAŞLIK */
+.admin-container {
+    max-width: 1600px; /* Ekranı geniş kullanması için artırıldı */
+    width: 95%;        /* Kenarlarda hafif boşluk kalsın */
+    margin: 0 auto;
+    padding: 120px 20px 60px; /* Navbar payı */
+}
+
+.admin-title {
+    text-align: left;
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+}
+
+/* 2. SEKME (TAB) BUTONLARI */
+.admin-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap; /* Mobilde sığmazsa alt satıra geçsin */
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #a1a1aa; /* Gri ton */
+    padding: 12px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.tab-btn.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(219, 39, 119, 0.4);
+}
+
+/* 3. İÇERİK ALANI (GLASS KART) */
+.admin-content {
+    background: rgba(20, 10, 15, 0.7); /* Koyu zemin */
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    min-height: 500px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* 4. GRID YAPISI (YAN YANA DURMA) */
+/* Projeler ve Blog sekmelerinde Form solda, Liste sağda dursun */
+.tab-grid {
+    display: grid;
+    grid-template-columns: 400px 1fr; /* Sol 400px sabit, sağ kalanı doldur */
+    gap: 40px;
+    align-items: start;
+}
+
+/* 5. FORM ALANLARI */
+.form-section h3 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    color: #f472b6; /* Pembe başlık */
+}
+
+.styled-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+textarea.input-field {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+.input-field:focus {
+    border-color: var(--accent-color);
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.2);
+}
+
+/* 6. BUTONLAR */
+.submit-btn {
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.submit-btn.primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+.submit-btn.accent { background: linear-gradient(135deg, var(--accent-color), #be185d); }
+
+.submit-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* 7. LİSTE ALANI (SAĞ TARAF) */
+.list-section {
+    display: grid;
+    /* Kutuları yan yana diz, sığmazsa aşağı at */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 20px;
+    max-height: 700px;
+    overflow-y: auto; /* Çok fazla proje varsa kaydır */
+    padding-right: 10px; /* Scrollbar payı */
+}
+
+/* Kaydırma Çubuğu Özelleştirme */
+.custom-scroll::-webkit-scrollbar { width: 6px; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+.custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+
+.list-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.list-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.list-item span {
+    font-weight: 500;
+    color: #e5e5e5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80%;
+}
+
+.icon-btn.delete {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.icon-btn.delete:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* 8. GELEN KUTUSU (INBOX) */
+.inbox-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.message-card {
+    background: rgba(25, 25, 25, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--accent-color);
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.msg-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 10px;
+}
+
+.msg-sender { font-weight: bold; color: white; font-size: 1.1rem; }
+.msg-email { color: #888; font-size: 0.9rem; }
+
+.msg-body {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.msg-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* 9. DURUM MESAJI */
+.status-message {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    color: #34d399;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: bold;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 10. RESPONSIVE (TELEFON UYUMU) */
+@media (max-width: 1024px) {
+    .tab-grid {
+        grid-template-columns: 1fr; /* Mobilde alt alta geç */
+    }
+    
+    .admin-container {
+        padding-top: 100px;
+    }
+    
+    .admin-title {
+        font-size: 2rem;
+        text-align: center;
+    }
+    
+    .admin-tabs {
+        justify-content: center;
+    }
+}
+/* src/pages/Admin.css EN ALTINA EKLE */
+
+.file-upload-wrapper {
+    width: 100%;
+}
+
+.file-upload-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.file-upload-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-color);
+    color: white;
+}
